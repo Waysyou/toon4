@@ -4,6 +4,7 @@
 [![CI](https://github.com/Waysyou/toon4/actions/workflows/ci.yml/badge.svg)](https://github.com/Waysyou/toon4/actions/workflows/ci.yml)
 [![TOON Spec](https://img.shields.io/badge/TOON%20v4.4-564%2F564%20fixtures-brightgreen)](conformance/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Live Playground](https://img.shields.io/badge/Live%20Playground-MoonBit%20JS-58a6ff)](https://waysyou.github.io/toon4/)
 
 Pure MoonBit implementation of **TOON (Token-Oriented Object Notation) v4.4**, built to:
 
@@ -133,6 +134,8 @@ Measured directly with `moon bench -p Waysyou/toon4/benchmarks` (`moonc v0.10.21
 ---
 
 ## Quick Start
+
+[Try the Live Playground](https://waysyou.github.io/toon4/) to convert JSON and TOON, compare estimated token costs, and inspect parser diagnostics in your browser.
 
 [中文快速上手与三个可运行示例](examples/cli_walkthrough/README.md)
 

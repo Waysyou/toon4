@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#10151d">
+    <meta name="description" content="在浏览器中转换 JSON 与 TOON v4.4、比较 token 成本，并定位格式错误。">
+    <title>TOON v4.4 Playground</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <div class="brand">
+          <h1>TOON v4.4 Playground</h1>
+          <span class="version" id="version" hidden></span>
+        </div>
+        <div class="header-links">
+          <span class="runtime">Powered by MoonBit (JS Target)</span>
+          <nav aria-label="项目链接">
+            <a href="https://github.com/Waysyou/toon4">GitHub ↗</a>
+            <a href="https://mooncakes.io/docs/Waysyou/toon4">mooncakes.io ↗</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <p class="load-status" id="load-status" role="status">正在加载 MoonBit 模块…</p>
+      <div id="workbench" hidden>
+        <div class="workbench-header">
+          <div class="mode-control" role="group" aria-label="转换模式">
+            <button type="button" data-mode="encode" aria-pressed="true">JSON → TOON <span>· 成本分析</span></button>
+            <button type="button" data-mode="decode" aria-pressed="false">TOON → JSON <span>· 精准诊断</span></button>
+          </div>
+          <span class="local-note">在浏览器本地处理</span>
+        </div>
+
+        <div class="editors">
+          <section class="panel editor" aria-labelledby="input-title">
+            <div class="panel-heading">
+              <h2 id="input-title">JSON 输入</h2>
+              <div class="editor-controls">
+                <label id="delimiter-control">分隔符
+                  <select id="delimiter">
+                    <option value="auto">Auto 最优</option>
+                    <option value="comma">Comma ,</option>
+                    <option value="tab">Tab \t</option>
+                    <option value="pipe">Pipe |</option>
+                  </select>
+                </label>
+                <label>缩进
+                  <select id="indent">
+                    <option value="2">2</option>
+                    <option value="4">4</option>
+                  </select>
+                </label>
+                <button type="button" id="strict" role="switch" aria-label="Strict 严格校验" aria-checked="true" hidden>
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span id="strict-label" aria-hidden="true">Strict</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="source" class="code-surface" aria-labelledby="input-title" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+            <div class="samples" id="samples" role="group" aria-label="载入样例"></div>
+          </section>
+
+          <section class="panel editor" aria-labelledby="output-title">
+            <div class="panel-heading">
+              <h2 id="output-title">TOON 输出</h2>
+              <button type="button" id="copy" disabled>复制输出</button>
+            </div>
+            <div id="result-body">
+              <pre id="output" class="code-surface" tabindex="0" aria-labelledby="output-title"></pre>
+              <div id="diagnostic" class="code-surface diagnostic" hidden>
+                <div class="diagnostic-meta">
+                  <span class="badge" id="error-code"></span>
+                  <span id="error-location"></span>
+                </div>
+                <p id="error-message"></p>
+                <pre id="error-excerpt" tabindex="0" aria-label="错误位置的源代码"></pre>
+              </div>
+            </div>
+            <p id="output-status" class="output-status" role="status"></p>
+          </section>
+        </div>
+
+        <section class="panel analysis" id="analysis" aria-labelledby="analysis-title">
+          <div class="analysis-heading">
+            <div class="analysis-title">
+              <h2 id="analysis-title">成本分析</h2>
+              <span class="badge verdict" id="verdict"></span>
+            </div>
+            <p id="verdict-reason"></p>
+          </div>
+          <div class="analysis-grid">
+            <div class="comparison">
+              <h3>格式成本对比</h3>
+              <p class="hint">条长为估算 token 数。竖线与增减百分比以 Compact JSON 为基准。</p>
+              <div id="format-rows"></div>
+            </div>
+            <div class="coverage">
+              <div class="coverage-heading">
+                <h3 id="coverage-label">表格化覆盖率</h3>
+                <strong id="coverage-value"></strong>
+              </div>
+              <meter id="coverage-meter" min="0" max="100" value="0" aria-labelledby="coverage-label"></meter>
+              <p class="hint" id="coverage-count"></p>
+              <h3>未表格化路径</h3>
+              <p class="hint" id="fallback-empty" hidden>没有回退路径。</p>
+              <ul id="fallbacks"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <noscript>请启用 JavaScript 来使用 Playground。</noscript>
+    </main>
+
+    <template id="format-row">
+      <div class="format-row">
+        <div class="format-meta">
+          <span class="format-name"></span>
+          <div class="format-metrics">
+            <span class="format-tokens"></span>
+            <span class="format-bytes"></span>
+            <span class="format-delta"></span>
+          </div>
+        </div>
+        <div class="format-track" aria-hidden="true"><div class="format-fill"></div></div>
+      </div>
+    </template>
+    <script type="module">
+      import("./app.js").catch((error) => {
+        document.querySelector("#load-status").textContent =
+          "无法加载 MoonBit 模块。若在本地预览，请按 playground/README.md 构建 toon4.mjs。";
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
